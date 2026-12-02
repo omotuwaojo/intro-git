@@ -6,6 +6,10 @@
 let heading = document.getElementById("myHeading");
 heading.textContent = "Hello, World!"; // Changing the text content of the heading
 
+//innerHTML property to change the content of an element
+let contentDiv = document.getElementById("myElement");
+contentDiv.innerHTML = "<p>This is a new paragraph added to the content div.</p>"; // Changing the inner HTML of the content div
+
 // Accessing elements by their class name
 let paragraphs = document.getElementsByClassName("myParagraph");
 paragraphs[0].textContent = "This is a new paragraph."; // Changing the text content of the first paragraph
