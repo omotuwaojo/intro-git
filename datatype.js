@@ -21,7 +21,7 @@ console.log(name);
 let greeting = "Hello, " + name + "!";
 console.log(greeting);
 
-let welcomeMessage = `Welcome, ${name}!`;
+welcomeMessage = `Welcome, ${name}!`;
 console.log(welcomeMessage);
 
 
@@ -31,7 +31,7 @@ console.log(welcomeMessage);
 letgreeting = "Hello, " + name + "!";
 console.log(greeting);
 
-let welcomeMessage = `Welcome, ${name}!`; // using template literals
+welcomeMessage = `Welcome, ${name}!`; // using template literals
 console.log(welcomeMessage);
 
 

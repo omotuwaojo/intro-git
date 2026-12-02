@@ -6,6 +6,12 @@
 let heading = document.getElementById("myHeading");
 heading.textContent = "Hello, World!"; // Changing the text content of the heading
 
+//innerHTML property to change the content of an element
+let contentDiv = document.getElementById("myElement");
+contentDiv.innerHTML = `<h1>This is a new heading added to the content div.</h1>
+<p>This is a new paragraph added to the content div.</p>`; 
+// Changing the inner HTML of the content div
+
 // Accessing elements by their class name
 let paragraphs = document.getElementsByClassName("myParagraph");
 paragraphs[0].textContent = "This is a new paragraph."; // Changing the text content of the first paragraph
@@ -68,3 +74,39 @@ myElement.classList.toggle("activeClass"); // Toggling the presence of a class o
 if (myElement.classList.contains("newClass")) {
     console.log("The element has the class 'newClass'.");
 }
+
+// changing styles directly using the style property
+// Changing the background color of an element
+myElement.style.backgroundColor = "lightblue"; 
+
+// Setting the background color of the element
+
+let heading2 = document.querySelectorAll("h1")[1];
+heading2.style.color = "brown"; // Changing the text color of the second h1 element
+heading2.style.fontSize = "24px"; // Changing the font size of the second h1 element
+heading2.style.textAlign = "center"; // Changing the text alignment of the second h1 element
+
+
+// Tasks creating example of DOM manipulation
+
+const taskInput = document.querySelector("#taskInput");
+const addButton = document.querySelector("#addTask");
+const taskList = document.querySelector("#taskList");
+
+addButton.addEventListener("click", () => {
+    
+    const task = taskInput.value.trim();
+
+    if (task === "") {
+        alert("please enter a task.");
+        return;
+    }
+
+    const listItem = document.createElement("li");
+
+    listItem.textContent = task;
+
+    taskList.appendChild(listItem);
+
+    taskInput.value = ""; // Clear the input field after adding the task
+});
