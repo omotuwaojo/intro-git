@@ -7,3 +7,4 @@ number + 11;
 
 // console.log(name)
 console.log(number+ 11);
+
