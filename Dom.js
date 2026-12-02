@@ -86,4 +86,3 @@ heading2.style.color = "brown"; // Changing the text color of the second h1 elem
 heading2.style.fontSize = "24px"; // Changing the font size of the second h1 element
 heading2.style.textAlign = "center"; // Changing the text alignment of the second h1 element
 
-
