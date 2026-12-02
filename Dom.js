@@ -86,3 +86,27 @@ heading2.style.color = "brown"; // Changing the text color of the second h1 elem
 heading2.style.fontSize = "24px"; // Changing the font size of the second h1 element
 heading2.style.textAlign = "center"; // Changing the text alignment of the second h1 element
 
+
+// Tasks creating examples of DOM manipulation
+
+const taskInput = document.querySelector("#taskInput");
+const addButton = document.querySelector("#addTask");
+const taskList = document.querySelector("#taskList");
+
+addButton.addEventListener("click", () => {
+
+    const task = taskInput.value.trim();
+
+    if (task === "") {
+        alert("Please enter a task.");
+        return;
+    }
+
+    const listItem = document.createElement("li");
+
+    listItem.textContent = task;
+
+    taskList.appendChild(listItem);
+
+    taskInput.value = "";
+});
