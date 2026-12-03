@@ -110,3 +110,4 @@ addButton.addEventListener("click", () => {
 
     taskInput.value = "";
 });
+
