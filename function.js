@@ -24,3 +24,5 @@ console.log(teaOrder); // Output: Making green tea
 // example of an arrow function
 const add = (a, b) => a + b;
 console.log(add(5, 3)); // Output: 8
+
+const greetArrow = (name) => `Hello, ${name}!`;

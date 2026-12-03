@@ -110,3 +110,61 @@ addButton.addEventListener("click", () => {
 
     taskInput.value = "";
 });
+
+// type of event listeners
+// 1. click
+// 2. mouseover
+// 3. mouseout
+// 4. keydown
+// 5. keyup
+// 6. submit
+// 7. change
+// input
+// 9. focus
+
+// click event listener example
+const clickButton = document.querySelector("#clickButton");
+clickButton.addEventListener("click", () => {
+    console.log("Button clicked!");
+});
+
+// mouseover event listener example
+const hoverElement = document.querySelector("#hoverElement");
+hoverElement.addEventListener("mouseover", () => {
+    hoverElement.style.backgroundColor = "yellow"; // Changing background color on mouseover
+    console.log("Mouse is over the element!");
+});
+
+
+// mouseout event listener example
+hoverElement.addEventListener("mouseout", () => {
+    hoverElement.style.backgroundColor = ""; // Resetting background color on mouseout
+    console.log("Mouse is out of the element!");
+});
+
+// keydown event listener example
+const inputField = document.querySelector("#inputField");
+inputField.addEventListener("keydown", (event) => {
+    console.log(`Key pressed: ${event.key}`); // Logging the key pressed
+});
+
+// keyup event listener example
+const inputField2 = document.querySelector("#inputField2");
+inputField2.addEventListener("keyup", (event) => {
+    console.log(`Key released: ${event.key}`); // Logging the key released
+});
+
+// submit event listener example
+const form = document.querySelector("#myForm");
+form.addEventListener("submit", (event) => {
+    // event.preventDefault(); // Preventing the default form submission behavior
+    console.log("Form submitted!");
+});
+
+// blur event listener example
+const inputField3 = document.querySelector("#inputField3");
+inputField3.addEventListener("blur", () => {
+   
+    alert("Input field lost focus!"); // Alerting when the input field loses focus
+}); 
+
