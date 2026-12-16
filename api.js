@@ -4,21 +4,21 @@
 // example of API usage
 
 // using fetch API to make a GET request to a public API
-// fetch('https://jsonplaceholder.typicode.com/posts')
-//     .then(response => response.json())
-//     .then(data => console.log(data))
-//     .catch(error => console.error('Error:', error));
+fetch("https://jsonplaceholder.typicode.com/posts")
+  .then((response) => response.json())
+  .then((data) => console.log(data))
+  .catch((error) => console.error("Error:", error));
 
 // async/await example of API usage
 
 async function fetchUsers() {
-    try {
-        const response = await fetch('https://jsonplaceholder.typicode.com/users');
-        const data = await response.json();
-        console.log(data);
-    } catch (error) {
-        console.error('Error fetching posts:', error);
-    }
+  try {
+    const response = await fetch("https://jsonplaceholder.typicode.com/users");
+    const data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.error("Error fetching posts:", error);
+  }
 }
 
 fetchUsers();
