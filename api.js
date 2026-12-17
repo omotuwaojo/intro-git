@@ -49,14 +49,14 @@ async function fetchUsers() {
       username.textContent = user.username;
 
       const website = document.createElement('p');
-      website.textContent = user.website;
+      website.textContent = `Website: ${user.website}`;
 
       const company = document.createElement('p');
-      company.textContent = `${user.company.name}, 
-      ${user.company.bs}, ${user.company.catchPhrase}`;
+      company.textContent = `Company:${user.company.name}, 
+      Base: ${user.company.bs},CatchPhrase: ${user.company.catchPhrase}`;
 
       const address = document.createElement('p');
-      address.textContent = `${user.address.street}, 
+      address.textContent = `Address:${user.address.street}, 
       ${user.address.suite}, ${user.address.city}, 
       ${user.address.zipcode}, ${user.address.geo.lat},
       ${user.address.geo.lng} `;
