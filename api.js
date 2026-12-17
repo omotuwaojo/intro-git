@@ -5,21 +5,74 @@
 // example of API usage
 
 // using fetch API to make a GET request to a public API
-fetch("https://jsonplaceholder.typicode.com/posts")
-  .then((response) => response.json())
-  .then((data) => console.log(data))
-  .catch((error) => console.error("Error:", error));
+// fetch("https://jsonplaceholder.typicode.com/posts")
+//   .then((response) => response.json())
+//   .then((data) => console.log(data))
+//   .catch((error) => console.error("Error:", error));
 
 // async/await example of API usage
 
+const loadButton = document.querySelector("#loadUsers");
+const usersList = document.querySelector("#usersList");
+
 async function fetchUsers() {
+  
+  
   try {
+
+    usersList.textContent = "Loading users...";
+
     const response = await fetch("https://jsonplaceholder.typicode.com/users");
-    const data = await response.json();
-    console.log(data);
+    
+    if (!response.ok) {
+      throw new Error("Network response is not ok");
+    }
+    
+    const user = await response.json();
+    
+    usersList.innerHTML = "";
+
+    user.forEach((user) => {
+
+      const userCard = document.createElement('div');
+
+      const heading = document.createElement('h3');
+      heading.textContent = user.name;
+
+      const email = document.createElement('p');
+      email.textContent = user.email;
+
+      const phoneNumber = document.createElement('p');
+      phoneNumber.textContent = user.phone;
+
+      const username = document.createElement('p');
+      username.textContent = user.username;
+
+      const website = document.createElement('p');
+      website.textContent = user.website;
+
+      const address = document.createElement('p');
+      address.textContent = `${user.address.street}, 
+      ${user.address.suite}, ${user.address.city}, 
+      ${user.address.zipcode}`;
+
+
+      userCard.appendChild(heading);
+      userCard.appendChild(email);
+      userCard.appendChild(phoneNumber);
+      userCard.appendChild(username);
+      userCard.appendChild(website);
+      userCard.appendChild(address);
+      usersList.appendChild(userCard);
+    });
+
+    console.log(user);
   } catch (error) {
+    usersList.textContent = "failed to load users";
     console.error("Error fetching users:", error);
   }
 }
 
-fetchUsers();
+loadButton.addEventListener('click', fetchUsers);
+// fetchUsers();
+
