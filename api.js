@@ -11,14 +11,45 @@
 
 // async/await example of API usage
 
+const loadButton = document.querySelector('#loadUsers');
+const usersList = document.querySelector('#usersList');
+
+
+
 async function fetchUsers() {
     try {
+
+        usersList.textContent = "Loading users...";
+
         const response = await fetch('https://jsonplaceholder.typicode.com/users');
-        const data = await response.json();
-        console.log(data);
+
+        if (!response.ok){
+            throw new Error("failled to fetch users");
+        }
+
+        const users = await response.json();
+
+        usersList.innerHTML = "";
+
+       users.forEach((user) => {
+            const userCard = document.createElement('div');
+
+            const heading = document.createElement('h3');
+            heading.textContent = user.name;
+
+            const email = document.createElement('p');
+            email.textContent = user.email;
+
+            userCard.appendChild(heading);
+            userCard.appendChild(email);
+            usersList.appendChild(userCard);
+        });
+
+        console.log(users);
     } catch (error) {
-        console.error('Error fetching posts:', error);
+        usersList.textContent = "Failed to load users.";
+        console.error('Error fetching users:', error);
     }
 }
 
-fetchUsers();
+loadButton.addEventListener('click', fetchUsers);

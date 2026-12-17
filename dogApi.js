@@ -1,0 +1,1 @@
+const dogApiKye = "live_Rf0Lm8Hk27USWms4IbJmtrQJvqs0HX6wJvfS4TzdGFkAxYEtBcbMcHyXMzfQBOiF"; 
