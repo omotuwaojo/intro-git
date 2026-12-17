@@ -21,10 +21,18 @@ console.log(name);
 let greeting = "Hello, " + name + "!";
 console.log(greeting);
 
-let welcomeMessage = `Welcome, ${name}!`;
+welcomeMessage = `Welcome, ${name}!`;
 console.log(welcomeMessage);
 
 
+
+
+//concatenation means joining two or more strings together. e.g
+letgreeting = "Hello, " + name + "!";
+console.log(greeting);
+
+welcomeMessage = `Welcome, ${name}!`; // using template literals
+console.log(welcomeMessage);
 
 
 // Number
